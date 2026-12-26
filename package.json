@@ -39,7 +39,7 @@
 		"embla-carousel-autoplay": "^7.1.0",
 		"embla-carousel-react": "^7.1.0",
 		"fast-average-color": "^9.4.0",
-		"firebase": "^11.0.2",
+		"firebase": "^13.5.1",
 		"firebase-admin": "^13.0.1",
 		"google-auth-library": "^9.15.0",
 		"googleapis": "^144.0.0",
