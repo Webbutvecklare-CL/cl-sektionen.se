@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import Sidhuvud_inv from "@/media/grafik/Namn_Vit.webp";
 import styles from "@/styles/image-carousel.module.css";
@@ -9,26 +9,17 @@ import Image from "next/image";
 export default function ImageCarousel() {
 	const autoplay = useRef(Autoplay({ delay: 5000 }));
 
-	//om hemsidan fungerar som den ska bör detta tas bort
-	//det säger vilka bilder som är med i kaursellen på startsidan
-	//men att hårdkoda det är dumt och under ska copilot har gjort det dynamiskt
-	//så om de funkar och ser bra ut så ta bort de här
+	const [imageArray, setImageArray] = useState([]);
 
-	const imageArray = [
-		"andrea_pa_scen.webp",
-		// "gasqueteori.webp",
-		// "mot2024.webp",
-		"mot1.webp",
-		// "mot2.webp",
-		"cl15jub.webp",
-		"mot3.webp",
-		"mot4.webp",
-	];
-
-	//   const imageDir = join(process.cwd(), "public/media/bildspel");
-	//   const imageArray = readdirSync(imageDir)
-	//     .filter((file) => /\.(webp|jpg|jpeg|png|gif|avif)$/i.test(file))
-	//     .sort();
+	useEffect(() => {
+		fetch("/api/bildspel")
+			.then((response) => {
+				if (!response.ok) throw new Error("Kunde inte hämta bilder");
+				return response.json();
+			})
+			.then((images) => setImageArray(images))
+			.catch((error) => console.error(error));
+	}, []);
 
 	return (
 		<div className={styles.indexBg}>
